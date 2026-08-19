@@ -7,6 +7,9 @@ class TodoRepository {
   getAll() {
     return todos;
   }
+  get(id) {
+    return todos.filter((todo) => todo.id == id)[0];
+  }
 }
 
 module.exports = TodoRepository;
