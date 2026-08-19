@@ -1,7 +1,14 @@
+const TodoService = require("../services/todo.service");
+const TodoRepository = require("../repositories/todo.repository");
+
+const todoService = new TodoService(new TodoRepository());
 function getTodos(req, res) {
-  return res.json({ data: "hi" });
+  const response = todoService.getAllTodos();
+  return res.json({ data: response });
 }
 function createTodos(req, res) {
-  return res.json({ data: "created to do" });
+  const todoText = req.body.todoText;
+  todoService.create(todoText);
+  return res.json({ data: "created new to do" });
 }
 module.exports = { getTodos, createTodos };
