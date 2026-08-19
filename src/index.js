@@ -1,11 +1,11 @@
 const express = require("express");
-const dotenv = require("dotenv");
+const { PORT } = require("./config/server.config");
 
-dotenv.config();
+const router = require("./routes");
 
 const app = express();
 
-const PORT = process.env.PORT;
+app.use("/api", router);
 
 app.listen(PORT, () => {
   console.log(`Started Server at ${PORT}`);
